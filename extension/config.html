@@ -11,7 +11,7 @@
 <body>
   <main class="setup-shell">
     <header class="hero">
-      <div class="brand-mark" aria-hidden="true">VGC</div>
+      <div class="brand-mark" aria-hidden="true"><img src="resources/icon.png" alt=""></div>
       <div>
         <p class="eyebrow">STREAMER CONTROL ROOM</p>
         <h1>Build your team display</h1>
@@ -127,7 +127,13 @@ EVs: 4 HP / 252 SpA / 252 Spe
       </div>
       <div class="preview-stage">
         <div class="preview-stage-label">VIDEO FULLSCREEN PREVIEW</div>
-        <div id="team-preview" class="team-list" aria-label="Pokémon team preview"></div>
+        <div class="preview-overlay-layout">
+          <div id="team-preview" class="team-list" aria-label="Pokémon team preview"></div>
+          <div class="overlay-tools">
+            <button id="preview-export-button" class="copy-team-button" type="button" disabled title="Copy the team as a Showdown paste">Export team</button>
+            <span id="preview-export-status" class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
       </div>
     </section>
 

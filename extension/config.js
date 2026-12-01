@@ -9,6 +9,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const labelsToggle = document.getElementById('show-labels');
   const teamsheetToggle = document.getElementById('open-teamsheet');
   const themeSelect = document.getElementById('theme-select');
+  const previewExportButton = document.getElementById('preview-export-button');
+  const previewExportStatus = document.getElementById('preview-export-status');
+  let previewTeam = [];
   let state = TeamCore.createDefaultState();
 
   function showStatus(message, kind) {
@@ -64,6 +67,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderPreview(team) {
     const visibleTeam = team.slice(0, 6);
+    previewTeam = visibleTeam;
+    previewExportButton.disabled = visibleTeam.length === 0;
+    previewExportStatus.textContent = '';
     const horizontal = state.preferences.layout === 'horizontal';
     const previewStage = preview.closest('.preview-stage');
     previewStage.classList.toggle('preview-horizontal', horizontal);
@@ -222,6 +228,20 @@ document.addEventListener('DOMContentLoaded', () => {
       showStatus(result.errors.join(' '), 'warning');
     } else {
       showStatus(`Previewing ${result.team.length} Pokémon.`, 'success');
+    }
+  });
+
+  previewExportButton.addEventListener('click', async () => {
+    previewExportButton.disabled = true;
+    previewExportStatus.textContent = 'Exporting…';
+    try {
+      await TeamCore.copyTeamPaste(previewTeam);
+      previewExportStatus.textContent = 'Team export copied to clipboard.';
+    } catch (error) {
+      console.error('Unable to export preview team:', error);
+      previewExportStatus.textContent = error.message;
+    } finally {
+      previewExportButton.disabled = previewTeam.length === 0;
     }
   });
 

@@ -43,12 +43,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   copyButton.addEventListener('click', async () => {
     copyButton.disabled = true;
-    copyStatus.textContent = 'Copying…';
+    copyStatus.textContent = 'Exporting…';
     try {
       await TeamCore.copyTeamPaste(currentTeam);
-      copyStatus.textContent = 'Team paste copied.';
+      copyStatus.textContent = 'Team export copied to clipboard.';
     } catch (error) {
-      console.error('Unable to copy team paste:', error);
+      console.error('Unable to export team:', error);
       copyStatus.textContent = error.message;
     } finally {
       copyButton.disabled = currentTeam.length === 0;
