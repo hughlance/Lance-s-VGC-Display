@@ -2,13 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Video Overlay</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokémon Team Overlay</title>
+  <link rel="stylesheet" href="team-display.css">
   <link rel="stylesheet" href="video_overlay.css">
 </head>
 <body>
-  <div id="team-display" class="team-column"></div>
+  <div id="overlay-layout" class="overlay-layout" hidden>
+    <main id="team-display" class="team-list" aria-label="Pokémon team"></main>
+    <div class="overlay-tools">
+      <button id="copy-team-button" class="copy-team-button" type="button" disabled>Copy team</button>
+      <span id="copy-team-status" class="copy-status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
   <script src="https://extension-files.twitch.tv/helper/v1/twitch-ext.min.js"></script>
+  <script src="team-core.js"></script>
   <script src="video_overlay.js"></script>
 </body>
 </html>

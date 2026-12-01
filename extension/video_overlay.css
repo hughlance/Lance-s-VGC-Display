@@ -1,115 +1,83 @@
-body {
-  font-family: Arial, sans-serif;
+html, body {
+  width: 100%;
+  height: 100%;
   margin: 0;
-  background: transparent !important;
-}
-
-#team-display.team-column {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 90px; /* Increased for larger icons */
-  min-height: 100px;
+  overflow: hidden;
   background: transparent;
-  position: absolute; /* Position for centering */
-  left: 20px; /* Padding from left edge */
-  top: 50%; /* Center vertically */
-  transform: translateY(-50%); /* Adjust for true centering */
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-.pokemon-entry {
-  position: relative;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 70px; /* Larger entries */
-  height: 70px;
-  background: radial-gradient(circle, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0.1) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
-.pokemon-entry img {
-  width: 70px; /* Larger icons */
-  height: auto;
-  background: none;
-}
-
-.pokemon-entry span {
-  display: none;
-}
-
-.tooltip {
-  display: none;
+.overlay-layout[hidden] { display: none; }
+.overlay-layout {
   position: absolute;
-  left: 80px; /* Adjusted for larger pokemon-entry */
-  background: rgba(0, 0, 0, 0.8);
-  border: 1px solid #666;
-  border-radius: 8px;
-  padding: 5px;
-  width: 250px;
-  color: white;
-  font-size: 12px;
-  line-height: 1.2;
-  z-index: 1001;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-  max-height: 350px;
-  overflow-y: auto;
-}
-
-.pokemon-entry:hover .tooltip {
-  display: block;
-}
-
-.tooltip .header {
+  z-index: 10;
+  top: 50%;
+  left: 18px;
   display: flex;
+  width: 78px;
+  max-height: 94%;
   align-items: center;
-  margin-bottom: 5px;
+  flex-direction: column;
+  gap: 8px;
+  overflow: visible;
+  transform: translateY(-50%);
+  pointer-events: none;
 }
 
-.tooltip .header img.sprite {
-  width: 50px; /* Original size */
-  height: 50px;
-}
-
-.tooltip .details {
-  font-family: monospace;
-}
-
-.tooltip .details div {
-  margin: 0.5px 0;
-}
-
-.tooltip .details .name-line {
-  display: flex;
+.overlay-layout > * { pointer-events: auto; }
+#team-display {
+  position: static;
+  width: 100%;
+  max-height: none;
   align-items: center;
+  overflow: visible;
+  transform: none;
+  pointer-events: none;
+}
+
+#team-display > * { pointer-events: auto; }
+#team-display .pokemon-identity { display: none; }
+#team-display .team-note,
+#team-display .empty-team { display: none; }
+
+.overlay-tools { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.overlay-tools .copy-team-button { padding: 6px 8px; font-size: 9px; white-space: nowrap; }
+.overlay-tools .copy-status {
+  position: absolute;
+  top: 100%;
+  max-width: 180px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: var(--theme-overlay);
+  color: var(--theme-text);
+  font-size: 10px;
+}
+
+.overlay-layout.layout-horizontal {
+  top: auto;
+  bottom: 10px;
+  left: 50%;
+  width: calc(100% - 20px);
+  max-height: 48%;
+  transform: translateX(-50%);
+}
+
+#team-display.layout-horizontal {
+  width: 100%;
+  max-width: 100%;
+  flex-direction: row;
   flex-wrap: nowrap;
+  justify-content: center;
+  overflow: visible;
 }
 
-.tooltip .details .name-line span {
-  display: inline;
-  margin-right: 5px;
-}
+#team-display.layout-horizontal .pokemon-card { flex-basis: 68px; }
 
-.tooltip .details .name-line img.item {
-  width: 24px;
-  height: 24px;
-  margin-left: 5px;
-}
-
-.tooltip .moves div {
-  margin-left: 10px;
-  margin-bottom: 0.5px;
-  display: flex;
-  align-items: center;
-}
-
-.tooltip .details img.tera-icon {
-  height: 20px;
-  width: auto;
-  margin-right: 5px;
-  vertical-align: middle;
-  background: none;
-  display: inline-block;
+@media (max-width: 480px) {
+  .overlay-layout { left: 8px; width: 70px; }
+  .overlay-layout.layout-horizontal { left: 50%; width: calc(100% - 12px); }
+  #team-display .pokemon-details { width: min(240px, calc(100vw - 100px)); }
+  #team-display.layout-horizontal { justify-content: flex-start; overflow-x: auto; }
 }

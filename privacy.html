@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy policy for Lance's VGC Display Twitch extension.">
+  <meta name="theme-color" content="#171321">
+  <title>Privacy Policy | Lance's VGC Display</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #171321;
+      color: #f4efff;
+      line-height: 1.65;
+    }
+
+    body {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    h1, h2 { line-height: 1.25; }
+    h1 { font-size: clamp(2rem, 7vw, 2.8rem); }
+    h2 { margin-top: 2rem; font-size: 1.25rem; }
+    p, li { color: #d7cfe3; }
+    a { color: #c3a0ff; }
+    .effective-date { color: #b7adc9; }
+    .policy-card {
+      padding: 24px;
+      border: 1px solid rgba(224, 211, 255, .16);
+      border-radius: 16px;
+      background: rgba(26, 21, 36, .86);
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 22px 14px 36px; }
+      .policy-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="effective-date">Effective date: December 1, 2026</p>
+
+    <article class="policy-card">
+      <p>
+        This policy describes how Lance's VGC Display handles information when
+        you use its Twitch extension, including the Panel, Mobile, and Video
+        Fullscreen views.
+      </p>
+
+      <h2>Information the extension handles</h2>
+      <p>
+        The broadcaster may enter or import Pokémon team data, team names,
+        strategy notes, and display preferences. Team data can include Pokémon
+        names, items, abilities, moves, EVs, IVs, Tera Types, and other fields
+        included in a Pokémon Showdown paste.
+      </p>
+      <p>
+        The full team library and unsaved drafts are stored in the broadcaster's
+        browser storage. The extension sends the currently selected team and
+        display preferences through Twitch's Extension Configuration and
+        broadcast features so they can be shown to viewers. The full team
+        library is not sent as part of that shared configuration.
+      </p>
+      <p>
+        The extension does not request Twitch account identity, chat messages,
+        payment information, or precise location. It does not provide a
+        developer-operated server, account system, or account synchronization.
+        It does not use developer-operated analytics or advertising trackers.
+      </p>
+
+      <h2>Sharing and visibility</h2>
+      <p>
+        The currently selected team and its settings are shared with viewers of
+        the broadcaster's channel through Twitch. Do not put private or
+        sensitive personal information in team names, notes, or other team
+        fields. JSON exports are created and shared only when the user chooses
+        to export or share them.
+      </p>
+
+      <h2>Clipboard</h2>
+      <p>
+        If a user presses a copy-team button, the extension writes the active
+        team in Pokémon Showdown paste format to the device clipboard. It does
+        not read clipboard contents.
+      </p>
+
+      <h2>Storage and deletion</h2>
+      <p>
+        Browser-stored libraries and drafts remain on that browser until they
+        are removed in the configuration page or the browser's site data is
+        cleared. The shared team remains in Twitch's extension configuration
+        until the broadcaster changes or removes it. Twitch handles its
+        platform data under its own policies.
+      </p>
+
+      <h2>Third-party services</h2>
+      <p>
+        The extension relies on Twitch to host and operate its extension views,
+        configuration, and broadcasts. This policy page is hosted by GitHub
+        Pages. Twitch and GitHub may process technical information such as
+        connection and request data under their own privacy policies:
+        <a href="https://www.twitch.tv/p/en/legal/privacy-notice/">Twitch Privacy Notice</a>
+        and
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.
+      </p>
+
+      <h2>Changes and contact</h2>
+      <p>
+        This policy may be updated if the extension's data practices change.
+        For privacy questions, contact the developer through
+        <a href="https://github.com/hughlance">their GitHub profile</a>.
+      </p>
+    </article>
+  </main>
+</body>
+</html>

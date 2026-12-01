@@ -2,32 +2,139 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Team Configuration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171321">
+  <title>Team Display Setup</title>
+  <link rel="stylesheet" href="team-display.css">
   <link rel="stylesheet" href="config.css">
 </head>
 <body>
-  <div class="container">
-    <h1>Configure Your Pokémon Team</h1>
-    <!--<div class="display-toggle">
-      <label for="team-orientation">Team Display Orientation:</label>
-      <label class="switch">
-        <input type="checkbox" id="team-orientation" checked>
-        <span class="slider">Vertical</span>
-      </label>
-    </div>-->
-    <textarea id="teamInput" placeholder="Paste your Pokémon Showdown team here..."></textarea>
-    <div>
-      <button id="previewButton">Preview Team</button>
-      <button id="saveButton">Save Team</button>
+  <main class="setup-shell">
+    <header class="hero">
+      <div class="brand-mark" aria-hidden="true">VGC</div>
+      <div>
+        <p class="eyebrow">STREAMER CONTROL ROOM</p>
+        <h1>Build your team display</h1>
+        <p class="hero-copy">Import a Pokémon Showdown team, tune the overlay, and give viewers a clean look at your strategy.</p>
+      </div>
+    </header>
+
+    <section class="library-bar panel" aria-labelledby="library-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR CHANNEL</p>
+          <h2 id="library-title">Team library</h2>
+        </div>
+        <div class="library-actions">
+          <label class="sr-only" for="preset-select">Choose a saved team</label>
+          <select id="preset-select" aria-label="Choose a saved team"></select>
+          <button id="new-preset-button" class="button button-subtle" type="button">New team</button>
+          <button id="delete-preset-button" class="button button-quiet" type="button">Delete</button>
+        </div>
+      </div>
+      <div class="import-export">
+        <span>Move your library between devices</span>
+        <div>
+          <button id="import-button" class="text-button" type="button">Import JSON</button>
+          <button id="export-button" class="text-button" type="button">Export JSON</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <section class="editor-panel panel" aria-labelledby="editor-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TEAM EDITOR</p>
+            <h2 id="editor-title">Your Pokémon</h2>
+          </div>
+          <span class="format-pill">Showdown format</span>
+        </div>
+
+        <label class="field-label" for="preset-name">Team name</label>
+        <input id="preset-name" class="text-input" type="text" maxlength="48" placeholder="e.g. Regulation team">
+
+        <label class="field-label textarea-label" for="teamInput">Paste your team</label>
+        <textarea id="teamInput" spellcheck="false" placeholder="Flutter Mane @ Booster Energy
+Ability: Protosynthesis
+Level: 50
+Tera Type: Fairy
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+- Moonblast
+- Shadow Ball
+- Protect
+- Icy Wind"></textarea>
+        <p class="helper-copy">Paste a Pokémon Showdown export. Separate each Pokémon with a blank line. Teams are limited to six.</p>
+        <label class="field-label" for="team-notes">Team notes <span class="optional-label">OPTIONAL</span></label>
+        <textarea id="team-notes" class="notes-input" maxlength="300" placeholder="Add a short game plan or matchup note for viewers."></textarea>
+
+        <div class="form-actions">
+          <button id="preview-button" class="button button-subtle" type="button">Preview team</button>
+          <button id="save-button" class="button button-primary" type="button">Save to channel</button>
+        </div>
+        <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="settings-panel panel" aria-labelledby="settings-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ON-STREAM LOOK</p>
+            <h2 id="settings-title">Display settings</h2>
+          </div>
+        </div>
+
+        <label class="field-label" for="team-layout">Team layout</label>
+        <select id="team-layout" class="text-input">
+          <option value="vertical">Vertical stack</option>
+          <option value="horizontal">Horizontal row</option>
+        </select>
+
+        <label class="field-label" for="theme-select">Color theme</label>
+        <select id="theme-select" class="text-input">
+          <option value="violet">Violet Night</option>
+          <option value="ocean">Ocean</option>
+          <option value="ember">Ember</option>
+          <option value="forest">Forest</option>
+        </select>
+
+        <label class="toggle-row" for="show-labels">
+          <span>
+            <strong>Show Pokémon names</strong>
+            <small>Keep names beside each sprite</small>
+          </span>
+          <input id="show-labels" type="checkbox" checked>
+        </label>
+
+        <label class="toggle-row" for="open-teamsheet">
+          <span>
+            <strong>Open teamsheet</strong>
+            <small>Keep details open, including EVs and moves</small>
+          </span>
+          <input id="open-teamsheet" type="checkbox">
+        </label>
+      </section>
     </div>
-    <div id="error-message" class="error"></div>
-    <div class="preview-container">
-      <h2 id="team_prev_title">Team Preview</h2>
-      <div id="team-column" class="team-column"></div>
-    </div>
-  </div>
+
+    <section class="preview-panel panel" aria-labelledby="preview-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LIVE PREVIEW</p>
+          <h2 id="preview-title">How it looks on stream</h2>
+        </div>
+        <span class="preview-hint">Compact Video Fullscreen layout; hover a sprite for details</span>
+      </div>
+      <div class="preview-stage">
+        <div class="preview-stage-label">VIDEO FULLSCREEN PREVIEW</div>
+        <div id="team-preview" class="team-list" aria-label="Pokémon team preview"></div>
+      </div>
+    </section>
+
+    <footer class="footer-note">Your saved channel team is shared with viewers in the overlay and mobile panel.</footer>
+  </main>
   <script src="https://extension-files.twitch.tv/helper/v1/twitch-ext.min.js"></script>
+  <script src="team-core.js"></script>
   <script src="config.js"></script>
 </body>
 </html>

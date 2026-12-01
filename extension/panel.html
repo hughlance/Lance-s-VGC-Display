@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171321">
+  <title>Pokémon Team</title>
+  <link rel="stylesheet" href="team-display.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <main class="panel-shell">
+    <header class="panel-header">
+      <div class="panel-mark" aria-hidden="true">VGC</div>
+      <div>
+        <p class="eyebrow">STREAMER TEAM</p>
+        <h1 id="panel-team-name">Pokémon team</h1>
+        <p id="panel-team-count" class="team-count">Loading team…</p>
+      </div>
+    </header>
+    <p class="panel-hint">Tap a Pokémon to view its moves, item, ability, and other details.</p>
+    <div class="panel-actions">
+      <button id="copy-team-button" class="copy-team-button" type="button" disabled>Copy team paste</button>
+      <span id="copy-team-status" class="copy-status" role="status" aria-live="polite"></span>
+    </div>
+    <section id="panel-team" class="team-list" aria-label="Shared Pokémon team"></section>
+  </main>
+  <script src="https://extension-files.twitch.tv/helper/v1/twitch-ext.min.js"></script>
+  <script src="team-core.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
