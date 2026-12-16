@@ -8,6 +8,13 @@
     theme: 'violet'
   };
   const THEMES = ['violet', 'ocean', 'ember', 'forest'];
+  const SPRITE_NAME_ALIASES = {
+    Farfetchd: ['Farfetch’d'],
+    'Kommo-O': ['Kommo-o'],
+    'Mr-Mime': ['Mr. Mime'],
+    'Mr-Rime': ['Mr. Rime'],
+    Sirfetchd: ['Sirfetch’d']
+  };
 
   function parseShowdownTeam(teamText) {
     const team = [];
@@ -238,14 +245,42 @@
   }
 
   function assetUrls(folder, name, extensions) {
-    const base = String(name || '').toLowerCase().trim();
-    if (!base) return [];
-    const dashed = base.replace(/[.'’']/g, '').replace(/\s+/g, '-');
+    const original = String(name || '').trim();
+    if (!original) return [];
+    const originalDashed = original.replace(/[.'’']/g, '').replace(/\s+/g, '-');
+    const dashed = originalDashed.toLowerCase();
     const compact = dashed.replace(/-/g, '');
-    const keys = folder === 'icons'
-      ? [compact]
-      : Array.from(new Set([dashed, compact]));
-    return keys.flatMap(key => extensions.map(extension => `resources/${folder}/${encodeURIComponent(key)}.${extension}`));
+    const titleCase = dashed.split('-')
+      .map(part => `${part[0].toUpperCase()}${part.slice(1)}`)
+      .join('-');
+    const keys = folder === 'items'
+      ? [originalDashed, dashed, compact, titleCase, titleCase.replace(/-/g, '')]
+      : [dashed, compact];
+    return Array.from(new Set(keys))
+      .flatMap(key => extensions.map(extension => `resources/${folder}/${encodeURIComponent(key)}.${extension}`));
+  }
+
+  function showdownSpeciesFileName(name) {
+    return String(name || '')
+      .trim()
+      .replace(/[.'’']/g, '')
+      .replace(/[\s_]+/g, '-')
+      .split('-')
+      .filter(Boolean)
+      .map(part => `${part[0].toUpperCase()}${part.slice(1).toLowerCase()}`)
+      .join('-');
+  }
+
+  function pokemonSpriteUrls(pokemon) {
+    const speciesName = showdownSpeciesFileName(pokemon.species);
+    const speciesNames = [speciesName, ...(SPRITE_NAME_ALIASES[speciesName] || [])];
+    const normalSprites = speciesNames.map(name => `resources/normal/${encodeURIComponent(name)}.png`);
+    const shiny = String(pokemon.shiny || '').trim().toLowerCase();
+    if (!shiny || ['no', 'false', '0'].includes(shiny)) return normalSprites;
+    return [
+      ...speciesNames.map(name => `resources/shiny/${encodeURIComponent(`${name}-Shiny`)}.png`),
+      ...normalSprites
+    ];
   }
 
   function addTextLine(parent, label, value) {
@@ -323,8 +358,8 @@
           card.open = true;
         });
       }
-      const sprite = assetUrls('icons', pokemon.species, ['png']);
-      addImage(summary, sprite, pokemon.species, 'pokemon-sprite', 'resources/icons/placeholder.svg');
+      const sprite = pokemonSpriteUrls(pokemon);
+      addImage(summary, sprite, pokemon.species, 'pokemon-sprite', 'resources/placeholder.svg');
 
       const identity = document.createElement('span');
       identity.className = 'pokemon-identity';
@@ -349,10 +384,10 @@
       if (pokemon.item) {
         const itemImage = addImage(
           summary,
-          assetUrls('items', pokemon.item, ['webp', 'png']),
+          assetUrls('items', pokemon.item, ['png', 'webp']),
           pokemon.item,
           'held-item',
-          'resources/items/placeholder.webp'
+          'resources/placeholder.svg'
         );
         itemImage.title = pokemon.item;
       }
@@ -372,7 +407,7 @@
         const itemLabel = document.createElement('strong');
         itemLabel.textContent = 'Item: ';
         itemLine.appendChild(itemLabel);
-        addImage(itemLine, assetUrls('items', pokemon.item, ['webp', 'png']), pokemon.item, 'detail-item-icon', 'resources/items/placeholder.webp');
+        addImage(itemLine, assetUrls('items', pokemon.item, ['png', 'webp']), pokemon.item, 'detail-item-icon', 'resources/placeholder.svg');
         itemLine.appendChild(document.createTextNode(pokemon.item));
         details.appendChild(itemLine);
       }
@@ -433,6 +468,7 @@
     normalizeState,
     normalizeTeam,
     parseShowdownTeam,
+    pokemonSpriteUrls,
     renderTeam
   };
   root.TeamCore = api;
