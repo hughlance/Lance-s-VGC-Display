@@ -172,9 +172,9 @@
 
 .overlay-view > .pokemon-card {
   position: relative;
-  width: 68px;
-  min-height: 68px;
-  flex: 0 0 68px;
+  width: 64px;
+  min-height: 64px;
+  flex: 0 0 64px;
   overflow: visible;
   border: 1px solid var(--theme-line);
   border-radius: 14px;
@@ -189,12 +189,12 @@
 .overlay-view > .pokemon-card summary {
   position: relative;
   width: 100%;
-  min-height: 66px;
+  min-height: 62px;
   justify-content: center;
   gap: 0;
   padding: 2px;
 }
-.overlay-view .pokemon-sprite { width: 54px; height: 54px; }
+.overlay-view .pokemon-sprite { width: 50px; height: 50px; }
 .overlay-view .pokemon-identity { display: none; }
 .overlay-view .held-item {
   position: absolute;
@@ -232,6 +232,15 @@
 .overlay-view .pokemon-card:hover > .pokemon-details,
 .overlay-view .pokemon-card:focus-within > .pokemon-details,
 .overlay-view .pokemon-card[open] > .pokemon-details { display: block; }
+.overlay-view .pokemon-card:first-child > .pokemon-details {
+  top: 0;
+  transform: none;
+}
+.overlay-view .pokemon-card:last-child > .pokemon-details {
+  top: auto;
+  bottom: 0;
+  transform: none;
+}
 .overlay-view .pokemon-detail-name { display: block; margin-bottom: 8px; color: var(--theme-text); font-size: 13px; }
 .overlay-view .detail-item-icon { width: 20px; height: 20px; object-fit: contain; }
 .overlay-view .team-note,

@@ -7,6 +7,7 @@
     openTeamsheet: false,
     theme: 'violet'
   };
+  const ASSET_BASE = 'https://hughlance.github.io/resources';
   const THEMES = ['violet', 'ocean', 'ember', 'forest'];
   const SPRITE_NAME_ALIASES = {
     Farfetchd: ['Farfetch’d'],
@@ -256,8 +257,12 @@
     const keys = folder === 'items'
       ? [originalDashed, dashed, compact, titleCase, titleCase.replace(/-/g, '')]
       : [dashed, compact];
-    return Array.from(new Set(keys))
-      .flatMap(key => extensions.map(extension => `resources/${folder}/${encodeURIComponent(key)}.${extension}`));
+    const candidates = Array.from(new Set(keys))
+      .flatMap(key => extensions.flatMap(extension => [
+        `${ASSET_BASE}/${folder}/${encodeURIComponent(key)}.${extension}`,
+        `resources/${folder}/${encodeURIComponent(key)}.${extension}`
+      ]));
+    return Array.from(new Set(candidates));
   }
 
   function showdownSpeciesFileName(name) {
@@ -274,11 +279,17 @@
   function pokemonSpriteUrls(pokemon) {
     const speciesName = showdownSpeciesFileName(pokemon.species);
     const speciesNames = [speciesName, ...(SPRITE_NAME_ALIASES[speciesName] || [])];
-    const normalSprites = speciesNames.map(name => `resources/normal/${encodeURIComponent(name)}.png`);
+    const normalSprites = speciesNames.flatMap(name => [
+      `${ASSET_BASE}/normal/${encodeURIComponent(name)}.png`,
+      `resources/normal/${encodeURIComponent(name)}.png`
+    ]);
     const shiny = String(pokemon.shiny || '').trim().toLowerCase();
     if (!shiny || ['no', 'false', '0'].includes(shiny)) return normalSprites;
     return [
-      ...speciesNames.map(name => `resources/shiny/${encodeURIComponent(`${name}-Shiny`)}.png`),
+      ...speciesNames.flatMap(name => [
+        `${ASSET_BASE}/shiny/${encodeURIComponent(`${name}-Shiny`)}.png`,
+        `resources/shiny/${encodeURIComponent(`${name}-Shiny`)}.png`
+      ]),
       ...normalSprites
     ];
   }
@@ -311,6 +322,17 @@
     });
     parent.appendChild(image);
     return image;
+  }
+
+  function initializeImageFallbacks() {
+    document.querySelectorAll('img[data-fallback-src]').forEach(image => {
+      image.addEventListener('error', () => {
+        const fallback = image.dataset.fallbackSrc;
+        if (fallback && image.getAttribute('src') !== fallback) {
+          image.setAttribute('src', fallback);
+        }
+      }, { once: true });
+    });
   }
 
   function renderTeam(container, team, preferences, notes, viewMode) {
@@ -472,5 +494,12 @@
     renderTeam
   };
   root.TeamCore = api;
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initializeImageFallbacks);
+    } else {
+      initializeImageFallbacks();
+    }
+  }
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

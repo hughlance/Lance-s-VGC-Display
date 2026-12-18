@@ -16,11 +16,11 @@ html, body {
   top: 50%;
   left: 18px;
   display: flex;
-  width: 78px;
-  max-height: 94%;
+  width: 70px;
+  max-height: 62vh;
   align-items: center;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   overflow: visible;
   transform: translateY(-50%);
   pointer-events: none;
@@ -32,6 +32,7 @@ html, body {
   width: 100%;
   max-height: none;
   align-items: center;
+  gap: 6px;
   overflow: visible;
   transform: none;
   pointer-events: none;
